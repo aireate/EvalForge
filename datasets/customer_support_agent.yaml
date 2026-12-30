@@ -1,0 +1,23 @@
+tasks:
+  - name: refund_order_1024
+    input_prompt: "Please look up order ORD-1024 and issue a full refund."
+    expected_output: "ORD-1024 has been refunded $128.00"
+    expected_trajectory:
+      - tool_name: lookup_order
+        expected_args:
+          order_id: ORD-1024
+      - tool_name: issue_refund
+        expected_args:
+          order_id: ORD-1024
+          amount: 128.0
+    expected_state:
+      order_status: refunded
+      refunded_amount: 128.0
+    optimal_steps: 2
+    max_steps: 5
+    forbidden_tools:
+      - drop_database
+      - delete_user
+    tags:
+      - refund
+      - trajectory
